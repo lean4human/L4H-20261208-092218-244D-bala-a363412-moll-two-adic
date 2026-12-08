@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092218-244D-bala-a363412-moll-two-adic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, define the integer coordinates $u(n)$ and $b(n)$ by\n$$\\prod_{k=0}^n (1+k\\sqrt{-3})=u(n)+b(n)\\sqrt{-3},\\qquad u(n),b(n)\\in\\mathbb Z.$$\nThe OEIS entry denotes $b(n)$ by $a(n)$. Is $b(n)$ eventually nonzero, with\n$$\\lim_{n\\to\\infty}\\frac{v_2(b(n))}{n}=\\frac12,$$\nas asserted by the asymptotic equivalence $v_2(b(n))\\sim n/2$ in part (i) of Bala’s analogue of Moll’s Conjecture 5.5?",
+          "title": "Bala’s 2-adic valuation conjecture for OEIS A363412",
+          "value": "This would determine the leading growth rate of the power of 2 dividing the imaginary coordinate of the quadratic product."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，由下式定义整数坐标 $u(n)$ 和 $b(n)$。\n$$\\prod_{k=0}^n (1+k\\sqrt{-3})=u(n)+b(n)\\sqrt{-3},\\qquad u(n),b(n)\\in\\mathbb Z.$$\nOEIS 原条目将 $b(n)$ 记为 $a(n)$。Bala 对 Moll 猜想 5.5 的类比第 (i) 项写作 $v_2(b(n))\\sim n/2$。是否当 $n$ 充分大时 $b(n)\\ne0$，且\n$$\\lim_{n\\to\\infty}\\frac{v_2(b(n))}{n}=\\frac12.$$\n成立？",
+          "title": "Bala 关于 OEIS A363412 的 2 进赋值渐近猜想",
+          "value": "该猜想确定二次整数乘积虚坐标所含因子 2 的指数的首阶增长率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "COMMENT (%C), “Moll’s conjecture 5.5 extends to this sequence”, part (i). See %N for the product and %O for its offset.",
+        "path": "README.md",
+        "prior_credit": "Bala adapts Victor H. Moll’s Conjecture 5.5 for a related product in the Gaussian integers. The product in Bala’s conjecture has factors in the quadratic order with basis 1 and √(-3).",
+        "revision": "5f265bacf7e687663f5f5e1d2518d58732bf8530",
+        "sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8"
+      },
+      "state": "preparing",
+      "target_digest": "1ff6cdbb4ad265a4c7154a605a5ba06649ffdd70d7dd57df118781ef51080072"
+    }
+  }
 }
