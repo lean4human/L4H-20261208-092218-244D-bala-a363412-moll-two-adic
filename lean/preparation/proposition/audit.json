@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k=0 factor equals 1. Values for n=0 through 9 agree with %S by an independent Lean decide check.",
+      "clause": "coordinate",
+      "conclusion": "The definition gives precisely the OEIS sequence a(n).",
+      "definitions": "The ring ℤ√(-3) consists of integer pairs representing u+b√(-3). The im projection gives Im(P_n)/√3.",
+      "dependencies": "Mathlib Zsqrtd.Basic. Equality to the pinned BalaA363411.b is definitional.",
+      "hypotheses": "Each factor has real coordinate 1 and imaginary coordinate k.",
+      "nonvacuity": "The product is defined for each natural index and has unbounded index range.",
+      "quantifiers": "Every n ≥ 0 with k from 0 to n, inclusive.",
+      "scope_and_credit": "Peter Bala, OEIS A363412 %N and %O, revision 19. Revision 2 records the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial zero b(0) is allowed.",
+      "clause": "nonzero",
+      "conclusion": "Eventual nonvanishing represents the finiteness implicit in the asserted asymptotic.",
+      "definitions": "Ordinary finite v₂ is defined on nonzero integers. The condition expresses this for the full tail where the ratio converges.",
+      "dependencies": "Mathlib Filter.atTop and the literal product. The compiled proof proves nonvanishing for all positive n.",
+      "hypotheses": "The source includes no deletion of indices.",
+      "nonvacuity": "The target uses a conjunction and imposes eventual nonvanishing as part of the assertion.",
+      "quantifiers": "There exists a natural threshold beyond which every term is nonzero, as expressed by eventually atTop.",
+      "scope_and_credit": "Bala part (i), taking the valuation along natural indices as n tends to infinity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean’s totalized division at n=0 does not affect the limit.",
+      "clause": "limit",
+      "conclusion": "The real-valued quotient v₂(b(n))/n converges to 1/2 as the natural index tends to infinity, which is the precise asymptotic asserted by Bala.",
+      "definitions": "padicValInt 2, coerced to ℝ and divided by the real coercion of n. Positive finite asymptotic equivalence to n/2 is exactly convergence of this ratio to 1/2.",
+      "dependencies": "Mathlib PadicVal.Basic, Log.Basic and real topology. The independent proof compiles the block congruence and logarithmic-error bound for every n>0 and proves the exact conjunction.",
+      "hypotheses": "The nonvanishing clause supplies the finite valuation domain. No residue, sign, or bounded-index restriction.",
+      "nonvacuity": "A finite strictly positive limiting value requires actual linear growth.",
+      "quantifiers": "All sufficiently large natural indices, fixed prime 2.",
+      "scope_and_credit": "Bala revision 2, June 1, 2023, and revision 19, part (i). Moll Conjecture 5.5 supplies an analogous Gaussian-product question. Part (ii) quantifies split primes and has its own target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03ecef477cb122f2c57827f014d9e8ec055c6e4e191212b263ffa390cff557bc",
+  "repository": "lean4human/L4H-20261208-092218-244D-bala-a363412-moll-two-adic",
+  "reviewer_operation": "site-review-jwZ-5twMSEHWYtl3X7SkC1eSNgaZZ4snMXWYlBqUr1s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README, preparation manuscript, bilingual publication content, and official Target.lean were checked against the revision 19 NAME, OFFSET and complete COMMENT part (i), and the revision 2 history. The precise integer coordinate, full natural index tail, fixed prime 2, finite valuation domain and claimed slope are preserved. Both languages agree with the Lean proposition. The original conjecture remains correctly credited to Peter Bala. The separate siblings differ in coordinate, prime, or claimed classification. No duplicate of this exact target was found in the specified catalog snapshots and batch queue. The independently compiled candidate establishes the exact frozen proposition.",
+  "source_digest": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8",
+  "target_id": "proposition"
+}
