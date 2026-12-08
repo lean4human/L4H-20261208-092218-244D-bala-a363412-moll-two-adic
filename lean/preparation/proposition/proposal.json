@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, define the integer coordinates $u(n)$ and $b(n)$ by\n$$\\prod_{k=0}^n (1+k\\sqrt{-3})=u(n)+b(n)\\sqrt{-3},\\qquad u(n),b(n)\\in\\mathbb Z.$$\nThe OEIS entry denotes $b(n)$ by $a(n)$.",
+      "id": "coordinate",
+      "lean_fragment": "(∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $b(n)$ eventually nonzero",
+      "id": "nonzero",
+      "lean_fragment": "(∀ᶠ n : ℕ in Filter.atTop, BalaA363412TwoAdic.b n ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{v_2(b(n))}{n}=\\frac12,$$",
+      "id": "limit",
+      "lean_fragment": "Filter.Tendsto\n    (fun n : ℕ => (padicValInt 2 (BalaA363412TwoAdic.b n) : ℝ) / (n : ℝ))\n    Filter.atTop (nhds ((1 : ℝ) / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f265bacf7e687663f5f5e1d2518d58732bf8530",
+  "reading": {
+    "en": {
+      "contribution": "The independently compiled proof derives b(n) ≠ 0 for every n > 0 and 4⌊n/8⌋ ≤ v₂(b(n)) ≤ 4⌊n/8⌋ + 6 + ⌊log₂(n+1)⌋ by eight-factor block congruences. Squeezing the ratio yields the claimed limit. The candidate uses the fixed TrureTuring product P and imaginary coordinate b from 319003fd4fb142c40fd66dcc33ac1295944461b1 (BalaA363411.lean lines 44 and 51). This asymptotic proof is supplied by the implementation; the pinned upstream definitions and its four separate previously settled conjectures are credited for their respective scope.",
+      "credit": "Peter Bala, OEIS A363412 revision 19 (27 March 2025), %N, %O and %C part (i) of “Moll's conjecture 5.5 extends to this sequence”. The history diff for revision 2 on 1 June 2023 attributes the insertion to Peter Bala. Moll's 14 July 2012 manuscript, (1.15), Note 5.4 and Conjecture 5.5 (5.17), supplies the analogy.",
+      "motivation": "Bala extends Moll’s prime-valuation questions for Gaussian products to the imaginary coordinate of the quadratic product with square root of −3. The conjecture asks for the leading 2-adic growth rate of that coordinate.",
+      "statement": "For every nonnegative integer $n$, define the integer coordinates $u(n)$ and $b(n)$ by\n$$\\prod_{k=0}^n (1+k\\sqrt{-3})=u(n)+b(n)\\sqrt{-3},\\qquad u(n),b(n)\\in\\mathbb Z.$$\nThe OEIS entry denotes $b(n)$ by $a(n)$. Is $b(n)$ eventually nonzero, with\n$$\\lim_{n\\to\\infty}\\frac{v_2(b(n))}{n}=\\frac12,$$\nas asserted by the asymptotic equivalence $v_2(b(n))\\sim n/2$ in part (i) of Bala’s analogue of Moll’s Conjecture 5.5?",
+      "title": "Bala’s 2-adic valuation conjecture for OEIS A363412"
+    },
+    "zh": {
+      "contribution": "独立编译的完整解答由八因子分块同余推出每个 n>0 的虚坐标均非零，并证明 4⌊n/8⌋ ≤ v₂(b(n)) ≤ 4⌊n/8⌋+6+⌊log₂(n+1)⌋。夹逼得到所求极限。解答调用固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的乘积定义 P 及虚坐标 b。渐近证明由本次实现给出，上游四项独立已证猜想按其实际范围归功。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363412 第 2 版加入原猜想，第 19 版（2025 年 3 月 27 日）保留原句。Victor H. Moll 2012 年 7 月 14 日的手稿式 (1.15)、注 5.4 和猜想 5.5 式 (5.17) 提供类比背景。",
+      "motivation": "Bala 将 Moll 关于高斯整数乘积的素数赋值问题推广到含 −3 的平方根的二次整数乘积虚坐标，询问其 2 进赋值的首阶增长率。",
+      "statement": "对每个非负整数 $n$，由下式定义整数坐标 $u(n)$ 和 $b(n)$。\n$$\\prod_{k=0}^n (1+k\\sqrt{-3})=u(n)+b(n)\\sqrt{-3},\\qquad u(n),b(n)\\in\\mathbb Z.$$\nOEIS 原条目将 $b(n)$ 记为 $a(n)$。Bala 对 Moll 猜想 5.5 的类比第 (i) 项写作 $v_2(b(n))\\sim n/2$。是否当 $n$ 充分大时 $b(n)\\ne0$，且\n$$\\lim_{n\\to\\infty}\\frac{v_2(b(n))}{n}=\\frac12.$$\n成立？",
+      "title": "Bala 关于 OEIS A363412 的 2 进赋值渐近猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092218-244D-bala-a363412-moll-two-adic",
+  "review_scope": {
+    "boundary_cases": "b(0)=0 and the ratio at n=0 is immaterial to atTop; eventual nonvanishing keeps all sufficiently large indices in the domain of the ordinary finite valuation.",
+    "correspondence": {
+      "conclusion": "The source v₂(a(n)) ~ n/2 is equivalent to the real ratio tending to 1/2 with eventual nonzero integer coordinate. The target makes both parts explicit.",
+      "correspondence": "Zsqrtd (-3) and .im represent integer coordinates with multiplication by √(-3) governed by its square −3. padicValInt 2 is the exponent of 2 in the absolute value at nonzero inputs. The coercions and real division avoid natural-number division. atTop and nhds (1/2) encode the source asymptotic.",
+      "definitions": "The %N formula is Im(P_n)/√3, the integer coefficient of √(-3), with initial offset 0. Finset.range (n+1) includes k=0 through n. The equality with pinned BalaA363411.b holds by rfl. The first ten terms agree by decide.",
+      "hypotheses": "All natural indices; the asymptotic ranges over the full tail. For valuation on nonzero integers the finite slope requires eventual nonvanishing. Prime 2 is fixed.",
+      "reviewer": "site-review-jwZ-5twMSEHWYtl3X7SkC1eSNgaZZ4snMXWYlBqUr1s",
+      "scope": "The entire part (i) is present. The companion A363411 real coordinate, part (ii) for split primes, prime-type classification, and 3-adic formulas are independently stated sibling questions.",
+      "source_statement": "Peter Bala, OEIS A363412 revision 19 (27 March 2025), %N, %O and %C part (i) of “Moll's conjecture 5.5 extends to this sequence”. The history diff for revision 2 on 1 June 2023 attributes the insertion to Peter Bala. Moll's 14 July 2012 manuscript, (1.15), Note 5.4 and Conjecture 5.5 (5.17), supplies the analogy."
+    },
+    "dependencies": "The target imports three Mathlib modules. The proof uses the exact pinned product definition from BalaA363411. Independently compiled against frozen Target.lean with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The theorem has only propext, Classical.choice and Quot.sound in its axiom closure.",
+    "domains": "Natural n, integers as quadratic coordinates, fixed natural prime 2, real limit.",
+    "nonvacuity": "The conjunction constrains the full infinite tail with a finite positive slope. Independent Lean computation gives b(0),...,b(9) exactly as the source data, and the complete proof establishes nonvanishing for all positive n.",
+    "preparer": "site-publication-5f265bacf7e687663f5f5e1d2518d58732bf8530",
+    "reviewer": "site-review-jwZ-5twMSEHWYtl3X7SkC1eSNgaZZ4snMXWYlBqUr1s",
+    "source_sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8",
+    "target_digest": "1ff6cdbb4ad265a4c7154a605a5ba06649ffdd70d7dd57df118781ef51080072"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "COMMENT (%C), “Moll’s conjecture 5.5 extends to this sequence”, part (i). See %N for the product and %O for its offset.",
+    "path": "README.md",
+    "prior_credit": "Bala adapts Victor H. Moll’s Conjecture 5.5 for a related product in the Gaussian integers. The product in Bala’s conjecture has factors in the quadratic order with basis 1 and √(-3).",
+    "revision": "5f265bacf7e687663f5f5e1d2518d58732bf8530",
+    "sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8"
+  },
+  "source_digest": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8",
+  "sources": {
+    "README.md": {
+      "sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nopen scoped BigOperators\n\n/-- The integer coefficient of √(-3), denoted a(n) in OEIS A363412. -/\ndef BalaA363412TwoAdic.b (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im\n\n/-- OEIS A363412, COMMENT (i), expressed by the limit of the real ratio. -/\ndef wishpool_target_prop : Prop :=\n  (∀ᶠ n : ℕ in Filter.atTop, BalaA363412TwoAdic.b n ≠ 0) ∧\n  Filter.Tendsto\n    (fun n : ℕ => (padicValInt 2 (BalaA363412TwoAdic.b n) : ℝ) / (n : ℝ))\n    Filter.atTop (nhds ((1 : ℝ) / 2))\n",
+    "state": "preparing",
+    "target_digest": "1ff6cdbb4ad265a4c7154a605a5ba06649ffdd70d7dd57df118781ef51080072"
+  },
+  "target_id": "proposition"
+}
