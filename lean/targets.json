@@ -24,6 +24,30 @@
           "value": "该猜想确定二次整数乘积虚坐标所含因子 2 的指数的首阶增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "b(0)=0 and the ratio at n=0 is immaterial to atTop; eventual nonvanishing keeps all sufficiently large indices in the domain of the ordinary finite valuation.",
+        "correspondence": {
+          "conclusion": "The source v₂(a(n)) ~ n/2 is equivalent to the real ratio tending to 1/2 with eventual nonzero integer coordinate. The target makes both parts explicit.",
+          "correspondence": "Zsqrtd (-3) and .im represent integer coordinates with multiplication by √(-3) governed by its square −3. padicValInt 2 is the exponent of 2 in the absolute value at nonzero inputs. The coercions and real division avoid natural-number division. atTop and nhds (1/2) encode the source asymptotic.",
+          "definitions": "The %N formula is Im(P_n)/√3, the integer coefficient of √(-3), with initial offset 0. Finset.range (n+1) includes k=0 through n. The equality with pinned BalaA363411.b holds by rfl. The first ten terms agree by decide.",
+          "hypotheses": "All natural indices; the asymptotic ranges over the full tail. For valuation on nonzero integers the finite slope requires eventual nonvanishing. Prime 2 is fixed.",
+          "reviewer": "site-review-jwZ-5twMSEHWYtl3X7SkC1eSNgaZZ4snMXWYlBqUr1s",
+          "scope": "The entire part (i) is present. The companion A363411 real coordinate, part (ii) for split primes, prime-type classification, and 3-adic formulas are independently stated sibling questions.",
+          "source_statement": "Peter Bala, OEIS A363412 revision 19 (27 March 2025), %N, %O and %C part (i) of “Moll's conjecture 5.5 extends to this sequence”. The history diff for revision 2 on 1 June 2023 attributes the insertion to Peter Bala. Moll's 14 July 2012 manuscript, (1.15), Note 5.4 and Conjecture 5.5 (5.17), supplies the analogy."
+        },
+        "dependencies": "The target imports three Mathlib modules. The proof uses the exact pinned product definition from BalaA363411. Independently compiled against frozen Target.lean with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The theorem has only propext, Classical.choice and Quot.sound in its axiom closure.",
+        "domains": "Natural n, integers as quadratic coordinates, fixed natural prime 2, real limit.",
+        "evidence": {
+          "audit_sha256": "ef537f794cf4c1f770096a40599aa46fb37d61d8f34b28696e0d5e6435c9d421",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03ecef477cb122f2c57827f014d9e8ec055c6e4e191212b263ffa390cff557bc"
+        },
+        "nonvacuity": "The conjunction constrains the full infinite tail with a finite positive slope. Independent Lean computation gives b(0),...,b(9) exactly as the source data, and the complete proof establishes nonvanishing for all positive n.",
+        "preparer": "site-publication-5f265bacf7e687663f5f5e1d2518d58732bf8530",
+        "reviewer": "site-review-jwZ-5twMSEHWYtl3X7SkC1eSNgaZZ4snMXWYlBqUr1s",
+        "source_sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8",
+        "target_digest": "1ff6cdbb4ad265a4c7154a605a5ba06649ffdd70d7dd57df118781ef51080072"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "5f265bacf7e687663f5f5e1d2518d58732bf8530",
         "sha256": "7249eb2533dded0c7aebaa60e87b8bc064f7fb75c11e1b89c46054fbf88e58c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ff6cdbb4ad265a4c7154a605a5ba06649ffdd70d7dd57df118781ef51080072"
     }
   }
